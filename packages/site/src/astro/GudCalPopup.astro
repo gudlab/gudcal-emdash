@@ -1,0 +1,68 @@
+---
+import EmbedScript from "./EmbedScript.astro";
+
+interface Prefill {
+	name?: string;
+	email?: string;
+	notes?: string;
+}
+
+interface Props {
+	username: string;
+	eventSlug?: string;
+	theme?: "auto" | "light" | "dark" | string;
+	brandColor?: string;
+	buttonText?: string;
+	prefill?: Prefill;
+}
+
+const {
+	username,
+	eventSlug,
+	theme = "auto",
+	brandColor,
+	buttonText = "Book a meeting",
+	prefill,
+} = Astro.props;
+
+if (!username) throw new Error("GudCalPopup requires username");
+
+const triggerId = `gudcal-popup-${Math.random().toString(36).slice(2, 10)}`;
+---
+<button type="button" id={triggerId}>
+	{buttonText}
+</button>
+<EmbedScript />
+<script
+	define:vars={{
+		triggerId,
+		username,
+		eventSlug,
+		theme,
+		brandColor,
+		buttonText,
+		prefill,
+	}}
+>
+	(function () {
+		function boot() {
+			if (!window.GudCal) return false;
+			window.GudCal.popup({
+				username: username,
+				eventSlug: eventSlug,
+				trigger: "#" + triggerId,
+				theme: theme,
+				brandColor: brandColor,
+				buttonText: buttonText,
+				prefill: prefill,
+			});
+			return true;
+		}
+		if (boot()) return;
+		var n = 0;
+		var t = setInterval(function () {
+			n += 1;
+			if (boot() || n > 80) clearInterval(t);
+		}, 50);
+	})();
+</script>

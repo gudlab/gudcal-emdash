@@ -1,0 +1,16 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"types": ["node"]
+	},
+	"include": [
+		"src/index.ts",
+		"src/embed.ts",
+		"src/block.ts",
+		"src/install.ts",
+		"src/plugin-descriptor.ts",
+		"tests/**/*.ts",
+		"vitest.config.ts"
+	]
+}

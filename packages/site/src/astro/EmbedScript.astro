@@ -1,0 +1,16 @@
+---
+/**
+ * Load https://www.gudcal.com/embed.js once per page.
+ * Apex gudcal.com 307s to www; always use www.
+ */
+---
+<script is:inline>
+	(function () {
+		if (document.querySelector("script[data-gudcal-embed]")) return;
+		var s = document.createElement("script");
+		s.src = "https://www.gudcal.com/embed.js";
+		s.async = true;
+		s.dataset.gudcalEmbed = "1";
+		document.head.appendChild(s);
+	})();
+</script>

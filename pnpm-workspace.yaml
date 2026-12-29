@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+
+minimumReleaseAgeExclude:
+  - emdash
+  - "@emdash-cms/*"
