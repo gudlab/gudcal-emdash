@@ -29,7 +29,7 @@ if (!username) throw new Error("GudCalPopup requires username");
 
 const triggerId = `gudcal-popup-${Math.random().toString(36).slice(2, 10)}`;
 ---
-<button type="button" id={triggerId} data-gudcal-popup={username} data-event={eventSlug}>
+<button type="button" id={triggerId}>
 	{buttonText}
 </button>
 <EmbedScript />

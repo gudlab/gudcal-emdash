@@ -93,23 +93,18 @@ ${extra}
 }
 
 export function popupScriptSnippet(opts: EmbedOptions): string {
-	const extra = optionalLines([
-		["theme", opts.theme ? jsString(opts.theme) : undefined],
-		["brandColor", opts.brandColor ? jsString(opts.brandColor) : undefined],
-		["buttonText", opts.buttonText ? jsString(opts.buttonText) : undefined],
-	]);
-	return `<button data-gudcal-popup=${jsString(opts.username)} data-event=${jsString(opts.eventSlug ?? "")}>
+	const attrs = [
+		`data-gudcal-popup=${jsString(opts.username)}`,
+		opts.eventSlug ? `data-event=${jsString(opts.eventSlug)}` : "",
+		opts.theme ? `data-theme=${jsString(opts.theme)}` : "",
+		opts.brandColor ? `data-brand-color=${jsString(opts.brandColor)}` : "",
+	]
+		.filter(Boolean)
+		.join(" ");
+	return `<button ${attrs}>
   ${opts.buttonText ?? "Book a meeting"}
 </button>
-<script src="${GUDCAL_EMBED_SCRIPT}" async></script>
-<script>
-  GudCal.popup({
-    username: ${jsString(opts.username)},
-    eventSlug: ${jsString(opts.eventSlug ?? "")},
-    trigger: "[data-gudcal-popup]",
-${extra}
-  });
-</script>`;
+<script src="${GUDCAL_EMBED_SCRIPT}" async></script>`;
 }
 
 export function floatingScriptSnippet(opts: EmbedOptions): string {

@@ -45,7 +45,6 @@ describe("snippets", () => {
 	it("emits embed.js inline, popup, and floating snippets on www", () => {
 		expect(inlineScriptSnippet(opts)).toContain(GUDCAL_EMBED_SCRIPT);
 		expect(inlineScriptSnippet(opts)).toContain("GudCal.inline");
-		expect(popupScriptSnippet(opts)).toContain("GudCal.popup");
 		expect(floatingScriptSnippet(opts)).toContain("GudCal.floatingButton");
 		expect(attributeInlineSnippet(opts)).toContain('data-gudcal="jane"');
 		expect(attributeInlineSnippet(opts)).toContain('data-event="intro-call"');
@@ -58,5 +57,15 @@ describe("snippets", () => {
 			expect(snippet).toContain("www.gudcal.com");
 			expect(snippet).not.toContain("://gudcal.com/embed.js");
 		}
+	});
+
+	it("binds popup with data-gudcal-popup auto-init only (no GudCal.popup)", () => {
+		const snippet = popupScriptSnippet(opts);
+		expect(snippet).toContain("data-gudcal-popup=");
+		expect(snippet).toContain('"jane"');
+		expect(snippet).toContain("data-event=");
+		expect(snippet).toContain(GUDCAL_EMBED_SCRIPT);
+		expect(snippet).not.toContain("GudCal.popup");
+		expect(snippet).not.toContain("trigger:");
 	});
 });

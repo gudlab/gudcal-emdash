@@ -51,8 +51,8 @@ local bundle (see `packages/plugin/README.md`). The site needs:
 3. Network consent for `www.gudcal.com`.
 
 Paste a key from **GudCal Dashboard > Settings > API Keys**. Keys are
-unscoped (full account access). v1 of this plugin only reads. The admin UI
-shows `has_value` for the secret; it never displays the key again.
+unscoped (full account access). v1 of this plugin only reads. The key is
+stored as a secret and is never shown again.
 
 Open **Plugins > GudCal** to confirm the username and copy snippets. The
 dashboard widget lists upcoming or recent bookings and links to
@@ -72,14 +72,30 @@ pnpm bundle
 `pnpm bundle` runs `emdash-plugin bundle` and checks the 256 KB / 128 KB /
 20-file registry caps.
 
-Against a real EmDash site, point `sandboxed` at this plugin's `dist/` and
-add `gudcal()` from the site package as above. Use a GudCal test key. Calls
-go to `https://www.gudcal.com` only (the apex host 307s and would drop
-`Authorization`).
+Against a real EmDash site, build the plugin first
+(`pnpm --filter @gudlab/gudcal-emdash-plugin build`), then in `astro.config.mjs`:
+
+```js
+import gudcal from "@gudlab/gudcal-emdash-plugin";
+import { gudcal as gudcalSite } from "@gudlab/gudcal-emdash-site";
+
+emdash({
+  plugins: [gudcalSite()],
+  sandboxed: [gudcal],
+  sandboxRunner: "@emdash-cms/sandbox-workerd/sandbox", // or sandbox() on Cloudflare
+});
+```
+
+Install the plugin with `pnpm add file:../gudcal-emdash/packages/plugin` (or
+point `sandboxed` at this package after `pnpm build`). Add the site package
+with `pnpm add @gudlab/gudcal-emdash-site` (or `npx @gudlab/gudcal-emdash-site --apply`).
+Use a GudCal test key. Calls go to `https://www.gudcal.com` only (the apex
+host 307s and would drop `Authorization`).
 
 ## Out of scope (v1)
 
-- Webhooks (GudCal does not expose them; poll)
+- Webhooks: GudCal documents them (Dashboard > Settings), but v1 does not
+  subscribe. The plugin polls `GET /bookings` instead.
 - Creating or updating bookings, event types, or keys
 - A Portable Text block inside the registry plugin (`portableTextBlocks` is
   stripped from sandboxed manifests; `page:fragments` is native-only)
