@@ -1,0 +1,40 @@
+{
+	"name": "@gudlab/gudcal-emdash-plugin",
+	"version": "0.1.0",
+	"private": true,
+	"description": "GudCal connector for the EmDash plugin registry: connection status, embed snippets, and a bookings dashboard widget.",
+	"type": "module",
+	"main": "dist/index.mjs",
+	"exports": {
+		".": {
+			"import": "./dist/index.mjs",
+			"types": "./dist/index.d.mts"
+		},
+		"./sandbox": "./dist/plugin.mjs"
+	},
+	"files": ["dist", "emdash-plugin.jsonc", "icon.png", "README.md", "PUBLISHING.md"],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/gudlab/gudcal-emdash.git",
+		"directory": "packages/plugin"
+	},
+	"scripts": {
+		"validate": "node scripts/with-ci-publisher.mjs emdash-plugin validate",
+		"build": "node scripts/with-ci-publisher.mjs emdash-plugin build",
+		"bundle": "node scripts/with-ci-publisher.mjs emdash-plugin bundle",
+		"size": "node scripts/check-size.mjs",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"peerDependencies": {
+		"emdash": ">=1.3.0 <2.0.0"
+	},
+	"devDependencies": {
+		"@emdash-cms/blocks": "1.3.1",
+		"@emdash-cms/plugin-cli": "0.13.4",
+		"emdash": "1.3.1",
+		"typescript": "^5.9.3",
+		"vitest": "^4.1.0"
+	}
+}

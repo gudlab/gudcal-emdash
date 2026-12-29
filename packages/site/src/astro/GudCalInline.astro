@@ -1,0 +1,75 @@
+---
+import EmbedScript from "./EmbedScript.astro";
+
+interface Prefill {
+	name?: string;
+	email?: string;
+	notes?: string;
+}
+
+interface Props {
+	username: string;
+	eventSlug?: string;
+	theme?: "auto" | "light" | "dark" | string;
+	brandColor?: string;
+	hideDetails?: boolean;
+	width?: string;
+	height?: string;
+	prefill?: Prefill;
+}
+
+const {
+	username,
+	eventSlug,
+	theme = "auto",
+	brandColor,
+	hideDetails = false,
+	width,
+	height,
+	prefill,
+} = Astro.props;
+
+if (!username) throw new Error("GudCalInline requires username");
+
+const targetId = `gudcal-inline-${Math.random().toString(36).slice(2, 10)}`;
+---
+<div id={targetId}></div>
+<EmbedScript />
+<script
+	define:vars={{
+		targetId,
+		username,
+		eventSlug,
+		theme,
+		brandColor,
+		hideDetails,
+		width,
+		height,
+		prefill,
+	}}
+>
+	(function () {
+		function boot() {
+			if (!window.GudCal) return false;
+			var opts = {
+				username: username,
+				eventSlug: eventSlug,
+				target: "#" + targetId,
+				theme: theme,
+				brandColor: brandColor,
+				hideDetails: hideDetails,
+				width: width,
+				height: height,
+				prefill: prefill,
+			};
+			window.GudCal.inline(opts);
+			return true;
+		}
+		if (boot()) return;
+		var n = 0;
+		var t = setInterval(function () {
+			n += 1;
+			if (boot() || n > 80) clearInterval(t);
+		}, 50);
+	})();
+</script>

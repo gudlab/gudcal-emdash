@@ -1,0 +1,22 @@
+{
+	"name": "gudcal-emdash",
+	"version": "0.1.0",
+	"private": true,
+	"description": "GudCal booking plugin for EmDash CMS: a sandboxed admin connector and a native site package for embeds.",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@9.15.9",
+	"scripts": {
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"typecheck": "pnpm -r typecheck",
+		"test": "pnpm -r test",
+		"build": "pnpm --filter @gudlab/gudcal-emdash-plugin build && pnpm --filter @gudlab/gudcal-emdash-site build",
+		"bundle": "pnpm --filter @gudlab/gudcal-emdash-plugin bundle && pnpm --filter @gudlab/gudcal-emdash-plugin size",
+		"validate": "pnpm --filter @gudlab/gudcal-emdash-plugin validate"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"typescript": "^5.9.3"
+	}
+}

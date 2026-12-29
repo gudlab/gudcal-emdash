@@ -1,0 +1,47 @@
+{
+	"$schema": "./node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+
+	"slug": "gudcal",
+	// publisher is intentionally unset until the first registry publish.
+	// Set it to the GudLab Atmosphere DID (preferred) or handle, then run
+	// `emdash-plugin login` / `emdash-plugin publish` as described in PUBLISHING.md.
+
+	"license": "MIT",
+	"author": { "name": "GudLab", "url": "https://www.gudcal.com" },
+	"security": { "url": "https://github.com/gudlab/gudcal-emdash/security" },
+	"name": "GudCal",
+	"description": "Connect GudCal booking to EmDash: admin snippets, a bookings widget, and a site package for embeds.",
+	"keywords": ["gudcal", "booking", "calendar", "scheduling", "embed"],
+	"repo": "https://github.com/gudlab/gudcal-emdash",
+	"sections": {
+		"description": { "file": "./listing/description.md" },
+		"installation": { "file": "./listing/installation.md" }
+	},
+
+	"capabilities": ["network:request"],
+	"allowedHosts": ["www.gudcal.com"],
+	"storage": {},
+
+	"admin": {
+		"pages": [{ "path": "/gudcal", "label": "GudCal", "icon": "calendar" }],
+		"widgets": [{ "id": "recent-bookings", "title": "GudCal bookings", "size": "half" }],
+		"settingsSchema": {
+			"apiKey": {
+				"type": "secret",
+				"label": "GudCal API key",
+				"description": "Full-access key for this GudCal account (unscoped). v1 of this plugin only reads (GET /me, /event-types, /bookings). Create a key in GudCal Dashboard > Settings > API Keys. Keys may start with gck_ or fc_; any key the dashboard issues is accepted."
+			}
+		}
+	},
+
+	"release": {
+		"requires": { "env:emdash": ">=1.3.0 <2.0.0" },
+		"artifacts": {
+			"icon": { "file": "./icon.png" },
+			"screenshots": [
+				{ "file": "./listing/screenshots/01-admin.png" },
+				{ "file": "./listing/screenshots/02-widget.png" }
+			]
+		}
+	}
+}

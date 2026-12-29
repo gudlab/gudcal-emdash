@@ -1,0 +1,13 @@
+node_modules/
+dist/
+bin-dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+packages/plugin/dist/
+packages/site/dist/
+packages/site/bin-dist/
+*.tgz

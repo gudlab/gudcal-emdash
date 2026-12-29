@@ -1,0 +1,48 @@
+---
+import type { BookingCalendarNode } from "../block";
+import { bookingFields } from "../block";
+import GudCalInline from "./GudCalInline.astro";
+import GudCalPopup from "./GudCalPopup.astro";
+
+interface Props {
+	node?: BookingCalendarNode;
+	username?: string;
+	eventSlug?: string;
+	mode?: string;
+	theme?: string;
+	brandColor?: string;
+	hideDetails?: boolean;
+	buttonText?: string;
+}
+
+const props = Astro.props;
+const fields = bookingFields(props.node);
+const username = props.username ?? fields.username;
+const eventSlug = props.eventSlug ?? fields.eventSlug;
+const mode = props.mode ?? fields.mode ?? "inline";
+const theme = props.theme ?? fields.theme ?? "auto";
+const brandColor = props.brandColor ?? fields.brandColor;
+const hideDetails = props.hideDetails ?? fields.hideDetails ?? false;
+const buttonText = props.buttonText ?? fields.buttonText ?? "Book a meeting";
+---
+{
+	!username ? (
+		<p>Set a GudCal username on this Booking calendar block.</p>
+	) : mode === "popup" ? (
+		<GudCalPopup
+			username={username}
+			eventSlug={eventSlug}
+			theme={theme}
+			brandColor={brandColor}
+			buttonText={buttonText}
+		/>
+	) : (
+		<GudCalInline
+			username={username}
+			eventSlug={eventSlug}
+			theme={theme}
+			brandColor={brandColor}
+			hideDetails={hideDetails}
+		/>
+	)
+}
